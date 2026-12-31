@@ -13,6 +13,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -20,8 +21,8 @@ jobs:
       - uses: actions/checkout@v6
       - name: Install Hakyll and GHC
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ghc libghc-hakyll-dev
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends ghc libghc-hakyll-dev
       - name: Build site
         run: /usr/bin/runhaskell site.hs build
       - uses: actions/configure-pages@v5
