@@ -71,3 +71,13 @@ Ribeiro lesson is filmed in the gi: retain body-position concepts but do not ass
 - [Kesting on moving from north–south back to side control](https://www.grapplearts.com/some-high-percentage-pin-escapes-from-the-north-south-position/).
 - [Knee shield to the first sweep](https://evolve-university.com/blog/how-effective-are-bjj-sweeps-in-mma/).
 - [Danaher’s hook sweep mechanics](https://bjjfanatics.com/blogs/news/john-danaher-s-sumi-gaeshi-mechanics-explained) and [Kesting on arm control](https://www.grapplearts.com/the-basic-butterfly-guard-sweep/).
+
+## Guard retention · reviewed 2026-12-31
+
+[No-gi decision map and 3D study](guard-retention/index.html). The drill and choices after the reset are study aids. Where an instructor uses a gi, use body frames or open-hand posts in the no-gi drill.
+
+- [John Danaher with Bernardo Faria · Outside pass · Block the reach · 13:01](https://www.youtube.com/watch?v=ce_0XT1BBQA&t=781s) — Follow the near hand to the biceps, then the far foot over the knee. Watch the reset at 14:35.
+- [John Danaher with Bernardo Faria · Close range · Shorten the frame · 16:04](https://www.youtube.com/watch?v=ce_0XT1BBQA&t=964s) — Watch the forearm take over as the passer drops to his knees. Follow the reverse shrimp back to the scissor.
+- [Brian Glick with Bernardo Faria · Leg drag · Recover one knee · 5:40](https://www.youtube.com/watch?v=BNDbKODj4Uo&t=340s) — Both legs start on one side. At 6:18 Glick builds space and slips a knee back inside. Use his open-hand post for no-gi.
+- [Lachlan Giles · Knee cut · Reverse De La Riva · 0:27](https://www.youtube.com/watch?v=pH_UBgO1aBc&t=27s) — Watch the instep wrap under the lead thigh before the knee lands. At 1:19 the free foot looks for the hip.
+- [Lachlan Giles · BJJ Fanatics · Legs cleared · Find a new contact · 0:03](https://www.youtube.com/watch?v=9U8PQx9YV9c&t=3s) — Compare the near shoulder with the far biceps as the hips turn. The later roll is an advanced option.

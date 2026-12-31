@@ -48,6 +48,7 @@ function pathFor(clip){
  paths.set(clip,a);return a;
 }
 function sample(clip,time){
+ if(clip.sample)return clip.sample(time);
  const f=authoredPose(clip,time);
  if(!clip.original&&window.matTracks?.[clip.slug])return window.matTracks[clip.slug](f,time);
  return clip.slug==='butterfly' && window.matJolt && !clip.original ? (clip.baseline && window.matJoltBaseline || window.matJolt)(f,time) : f;
@@ -131,6 +132,7 @@ function authoredPose(clip,time){
 }
 window.readMatPose=sample;window.contactPoint=focusPoint;
 function focusPoint(f,clip,mode){
+ if(clip.focusPoint)return clip.focusPoint(f,mode);
  const {a,b,t}=f;
  if(mode==='post')return mix(a.ra,a.rt,.63);
  function track(parts){
@@ -416,6 +418,7 @@ window.makeMatScene=function(container,clip){
  function anglesFor(name,time=last){
    if(name==='full')return [clip.az,clip.el];
    if(name==='post')return [-132,14];
+   if(clip.detailAngles)return clip.detailAngles(name,time);
    const v=tracking[clip.slug][name==='hands'?0:1], i=Math.min(v.length-1,time/1.2), k=Math.floor(i), t=i-k;
    // Ease in and out of changing angles so the close views follow the action.
    const m=.45*t+.55*t*t*(3-2*t);
