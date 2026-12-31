@@ -165,3 +165,5 @@
 @container matplayer (max-width:530px){.bjj-player .mat-layers{margin-left:0}.bjj-player .mat-loop{gap:5px}.bjj-player .mat-loop :is(.mat-repeat,.mat-all){padding:7px}}
 @media print{.bjj-player .mat-loop{display:none}}
 
+
+.bjj-player .mat-caution{font-size:13px;line-height:1.45;color:#ffd49d;margin:10px 0 0;padding:9px 12px;background:#382c21;border-radius:9px}

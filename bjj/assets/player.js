@@ -23,7 +23,9 @@
     const source = window.MAT_CLIPS?.[root.dataset.clip];
     const clip = source && {...source};
     if (!clip) return () => {};
-    const compare = clip.slug === 'butterfly' && !!window.matJolt;
+    const butterfly = clip.slug === 'butterfly' && !!window.matJolt;
+    const study=window.matStudies?.[clip.slug];
+    const compare=butterfly||!!study;
     const base = root.dataset.base || '';
     const duration = Number(clip.duration);
     const steps = clip.steps;
@@ -52,8 +54,8 @@
               <div class="mat-focus" role="group" aria-label="Follow a contact point">
                 <button type="button" data-focus="full" aria-pressed="true" title="Reset zoom and show both athletes">Full body</button>
                 <button type="button" data-focus="hands" aria-pressed="false" title="Follow hand placement and grips">Hands</button>
-                <button type="button" data-focus="feet" aria-pressed="false" title="Follow foot placement and hooks">${compare ? 'Hook' : 'Feet'}</button>
-                ${compare ? '<button type="button" data-focus="post" aria-pressed="false" title="Follow the supporting right foot">Base foot</button>' : ''}
+                <button type="button" data-focus="feet" aria-pressed="false" title="Follow foot placement and hooks">${butterfly ? 'Hook' : 'Feet'}</button>
+                ${butterfly ? '<button type="button" data-focus="post" aria-pressed="false" title="Follow the supporting right foot">Base foot</button>' : ''}
               </div>
               <div class="mat-zoom" role="group" aria-label="Zoom">
                 <button type="button" data-zoom="-0.25" title="Zoom out" aria-label="Zoom out" disabled>${svg('minus')}</button>
@@ -76,6 +78,7 @@
             </div>
           </div>
         </div>
+        <p class="mat-caution" hidden></p>
         <div class="mat-loop">
           <button type="button" class="mat-repeat" aria-pressed="false" title="Repeat the selected steps">Loop</button>
           <span>Steps</span><select aria-label="First step to loop"></select><span>to</span><select aria-label="Last step to loop"></select>
@@ -98,6 +101,14 @@
     const views = [...root.querySelectorAll('.mat-views button')];
     const focusButtons = [...root.querySelectorAll('[data-focus]')];
     if(compare){
+      if(study){
+        $('[data-model=baseline]').remove();
+        if(!study.selected){
+          $('[data-model=jolt]').textContent='Trial';
+          $('[data-model=jolt]').title='Experimental motion. See simulation results for limitations.';
+          $('.mat-motion').prepend($('[data-model=original]'));
+        }
+      }
       const models=[...root.querySelectorAll('[data-model]')];
       const layers=[...root.querySelectorAll('[data-layer]')];
       let layer='';
@@ -114,13 +125,22 @@
       function setModel(name){
         clip.original=name==='original';
         clip.baseline=name==='baseline';
+        const note=$('.mat-caution');
+        note.hidden=!(study&&!study.selected&&!clip.original);
+        if(!note.hidden)note.textContent='Trial only · '+({
+          mount:'The foot reaches the shin too high to show a reliable ankle catch.',
+          half:'The underhook improves, but the lower leg stays caught during the rise.',
+          hooks:'The right foot touches the thigh from outside. Use Original for the inside hook.'
+        }[clip.slug]);
         models.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.model===name)));
-        $('.mat-mp4').href=base+clip.path.replace('butterfly.mp4',name==='jolt'?'butterfly.mp4':'butterfly-'+name+'.mp4');
+        const suffix=butterfly?(name==='jolt'?'':'-'+name):
+          study.selected?(clip.original?'-original':''):(clip.original?'':'-trial');
+        $('.mat-mp4').href=base+clip.path.replace('.mp4',suffix+'.mp4');
         sync();
       }
       models.forEach(b=>listen(b,'click',()=>setModel(b.dataset.model)));
       layers.forEach(b=>listen(b,'click',()=>{layer=layer===b.dataset.layer?'':b.dataset.layer;sync()}));
-      setModel('jolt');
+      setModel(study&&!study.selected?'original':'jolt');
     }
     const zoomButtons = [...root.querySelectorAll('[data-zoom]')];
     const magnification = $('.mat-zoom output');

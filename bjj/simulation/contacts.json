@@ -1,0 +1,11 @@
+{
+ "mount":[[3,25,0,6.1,"Hip frame"],[13,26,7.2,10.4,"Ankle catch"],[13,-1,0,3.4,"Bridge foot"]],
+ "side":[[3,19,0,4.0,"Hip frame"],[10,22,0,4.8,"Shoulder"],[13,-1,0,3.6,"Bridge foot"]],
+ "half":[[4,14,2.4,9.6,"Waist"],[10,-1,5.0,9.6,"Hand post"],[7,27,2.6,7.2,"Leg control"]],
+ "dog":[[4,14,0,7.1,"Waist"],[10,19,4.8,7.15,"Knee tap"],[13,-1,2.4,6.6,"Base foot"]],
+ "hooks":[[7,25,2.4,8.6,"R hook"],[13,19,4.8,9.6,"L hook"],[4,22,8.9,9.6,"Arm wrap"]],
+ "roll":[[4,22,0,4.8,"Arm trap"],[10,23,0,4.8,"Wrist"],[7,26,0,3.3,"Foot block"]],
+ "north":[[10,22,0,8.0,"Arm frame"],[4,14,2.4,9.6,"Hip frame"],[7,-1,4.8,7.2,"Base foot"]],
+ "back":[[4,23,0,6.4,"R hand"],[10,23,0,6.4,"L hand"],[3,25,10.8,12,"Hip frame"]],
+ "wrestle":[[4,25,2.4,12,"Lead leg"],[10,19,9.6,14.4,"Far knee"],[7,-1,4.8,7.2,"Base foot"]]
+}

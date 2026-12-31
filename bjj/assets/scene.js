@@ -49,6 +49,7 @@ function pathFor(clip){
 }
 function sample(clip,time){
  const f=authoredPose(clip,time);
+ if(!clip.original&&window.matTracks?.[clip.slug])return window.matTracks[clip.slug](f,time);
  return clip.slug==='butterfly' && window.matJolt && !clip.original ? (clip.baseline && window.matJoltBaseline || window.matJolt)(f,time) : f;
 }
 function authoredPose(clip,time){
@@ -449,7 +450,7 @@ window.makeMatScene=function(container,clip){
  let scale=1,mode="full";
  let az=clip.az,el=clip.el,last=0,asp=1.6,dead=false,cache=null;
  const points=q=>['p','s','h','rk','lk','ra','la','rt','lt','re','le','rf','lf','rs','ls'].map(k=>q[k]);
- const anchors=Array.from({length:(clip.steps.length-1)*4+1},(_,i)=>{let p=sample(clip,i*.6);const all=points(p.a).concat(points(p.b));if(clip.slug==='butterfly'&&window.matJolt){const o=authoredPose(clip,i*.6);all.push(...points(o.a),...points(o.b))}return all;});
+ const anchors=Array.from({length:(clip.steps.length-1)*4+1},(_,i)=>{let p=sample(clip,i*.6);const all=points(p.a).concat(points(p.b));if((clip.slug==='butterfly'&&window.matJolt)||window.matTracks?.[clip.slug]){const o=authoredPose(clip,i*.6);all.push(...points(o.a),...points(o.b))}return all;});
  function draw(time){
    if(dead)return;last=time;if(followAngle){[az,el]=anglesFor(mode);cache=null;}const frame=sample(clip,time);athlete(frame.a);partner(frame.b);
    const ray=V(Math.sin(az*deg)*Math.cos(el*deg),-Math.cos(az*deg)*Math.cos(el*deg),Math.sin(el*deg));
@@ -472,7 +473,7 @@ window.makeMatScene=function(container,clip){
    const [who,joint]=(frame.key||'').split('.'),pos=frame[who]?.[joint];
    for(let obj of [rim,halo]){obj.visible=!clip.overlay && !!pos && mode==="full" && scale<1.8;if(pos){obj.position.copy(pos);obj.quaternion.copy(cam.quaternion);obj.scale.setScalar(1+Math.sin(time*4)*.04)}}
    renderer.render(scene,cam);
-   if(clip.slug==='butterfly'&&clip.overlay)window.matInspect?.(container,frame,cam,clip,time,mode);
+   if(clip.overlay)window.matInspect?.(container,frame,cam,clip,time,mode);
  }
  const resize=()=>{let w=container.clientWidth||700,h=container.clientHeight||430;renderer.setSize(w,h,false);asp=w/h;cache=null;draw(last)};
  const ob=new ResizeObserver(resize);ob.observe(container);resize();

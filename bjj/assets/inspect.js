@@ -1,8 +1,8 @@
 // Jolt telemetry is sampled at 120 Hz. Markers follow the smoothed display pose.
 window.matInspect=(container,frame,cam,clip,time,mode)=>{
- const track=window.matTelemetry?.[clip.baseline?'baseline':'jolt'];
+ const track=window.matStudies?.[clip.slug]||window.matTelemetry?.[clip.baseline?'baseline':'jolt'];
  if(!track)return;
- const row=track.frames[Math.min(1440,Math.round(time*120))];
+ const row=track.frames[Math.min(track.frames.length-1,Math.round(time*120))];
  let surface=container.querySelector('.mat-overlay');
  if(!surface){
    surface=document.createElement('canvas');surface.className='mat-overlay';
@@ -27,14 +27,17 @@ window.matInspect=(container,frame,cam,clip,time,mode)=>{
  ctx.font='600 '+(w<420?10:12)+'px system-ui';
  const a=frame.a;
  if(clip.overlay==='contacts'){
-   const tags=[
+   const points={3:a.re.clone().lerp(a.rw,.5),4:a.rf,7:a.ra.clone().lerp(a.rt,.55),10:a.lf,13:a.la.clone().lerp(a.lt,.55)};
+   const tags=track.contacts?track.contacts.map(([idx,other,start,end,label],i)=>
+     [label,row[i],points[idx],[7,13].includes(idx)?'feet':'hands','on','off']):[
      ['Grip',row[2],a.rf,'hands','held','free'],
      ['Hook',row[0],a.la.clone().lerp(a.lt,.48),'feet','on','off'],
      ['Foot',row[1],a.rt,'post','on','off']
    ];
    const labels=tags.map(([name,on,,,yes,no])=>name+' '+(on?yes:no));
    surface.setAttribute('aria-label',labels.join(', '));
-   const total=labels.reduce((s,t)=>s+ctx.measureText(t).width+16,8);
+   let total=labels.reduce((s,t)=>s+ctx.measureText(t).width+16,8);
+   if(total>w-5){ctx.font="600 10px system-ui";labels.forEach((t,i)=>labels[i]=t.replace(/ (on|off)$/,tags[i][1]?" ✓":" –"));total=labels.reduce((s,t)=>s+ctx.measureText(t).width+16,8)}
    let x=Math.max(2,(w-total)/2);
    tags.forEach(([name,on,p,view],i)=>{
      const col=on?mint:gray;
@@ -43,7 +46,7 @@ window.matInspect=(container,frame,cam,clip,time,mode)=>{
      dot(p,col);const [u,v]=project(p);
      if(w>=390&&(mode==='full'||mode===view)){
        const dy=[-31,-37,10][i],dx=[-52,12,10][i];
-       const tx=Math.min(w-57,Math.max(5,u+dx)),ty=Math.min(h-26,Math.max(35,v+dy));
+       const tx=Math.min(w-ctx.measureText(name).width-20,Math.max(5,u+dx)),ty=Math.min(h-26,Math.max(35,v+dy));
        if(u<0||v<0||u>w||v>h)return;
        ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(tx+20,ty+10);ctx.stroke();chip(name,col,tx,ty);
      }

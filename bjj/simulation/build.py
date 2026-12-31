@@ -21,7 +21,10 @@ def compile(p):
  return str(out)
 with ThreadPoolExecutor(max_workers=6) as pool:
  objects=list(pool.map(compile,[p for p in sources if p.suffix=='.cpp' and ('ObjectStream' not in p.parts or p.name=='SerializableObject.cpp')]))
-if Path('sweep.cpp').exists():
- run(flags+['-B'+base+'/usr/bin',compile(Path('sweep.cpp'))]+objects+['-o','sweep'],check=True)
-print('Built',len(objects),'Jolt objects')
-
+target=sys.argv[1] if len(sys.argv)>1 else 'sweep'
+if target not in ('sweep','motion','guided'):raise SystemExit('Unknown simulation')
+src=Path(target+'.cpp')
+if target=='guided' and (obj/'guided.cpp.o').exists() and Path('paths.inl').stat().st_mtime>(obj/'guided.cpp.o').stat().st_mtime:
+ run(flags+['-c',str(src),'-o',str(obj/'guided.cpp.o')],check=True)
+run(flags+['-B'+base+'/usr/bin',compile(src)]+objects+['-o',target],check=True)
+print('Built',len(objects),'Jolt objects and',target)
