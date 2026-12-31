@@ -1,0 +1,40 @@
+{
+  "id": "04-074",
+  "trials": [
+    {
+      "thresholdN": 150,
+      "broke": true,
+      "peakSolverN": 175.15138
+    },
+    {
+      "thresholdN": 300,
+      "broke": true,
+      "peakSolverN": 308.42801
+    },
+    {
+      "thresholdN": 600,
+      "broke": true,
+      "peakSolverN": 642.80945
+    },
+    {
+      "thresholdN": 1200,
+      "broke": false,
+      "peakSolverN": 676.45258
+    },
+    {
+      "thresholdN": 2400,
+      "broke": false,
+      "peakSolverN": 676.45258
+    },
+    {
+      "thresholdN": 4800,
+      "broke": false,
+      "peakSolverN": 676.45258
+    },
+    {
+      "thresholdN": 100000,
+      "broke": false,
+      "peakSolverN": 676.45258
+    }
+  ]
+}

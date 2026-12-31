@@ -1,0 +1,12 @@
+---
+title: Home
+---
+<section class="intro"><p class="eyebrow">Michael Lauria</p><h1>Notes &amp; explorations.</h1><p>A place for writing, projects, and things I’m learning.</p></section>
+<section><h2>Projects</h2><a class="project" href="/bjj/index.html"><strong>No-gi BJJ →</strong><span>Interactive escape and sweep maps, 3D movement studies, and linked lessons.</span></a></section>
+<section><h2>Writing</h2>
+$if(posts)$
+<ul class="posts">$for(posts)$<li><time>$date$</time><a href="$url$">$title$</a></li>$endfor$</ul>
+$else$
+<p class="muted">No posts yet. The first one is on its way.</p>
+$endif$
+</section>

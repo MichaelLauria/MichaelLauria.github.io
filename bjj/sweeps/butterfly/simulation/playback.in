@@ -1,0 +1,51 @@
+// Jolt Physics 5.5.0 • precomputed trajectories sampled at 40 Hz. No external requests.
+(()=>{
+ if(!window.THREE)return;
+ const T=THREE,bytes=Uint8Array.from(atob('DATA'),c=>c.charCodeAt(0)),track=new DataView(bytes.buffer);
+ const V=(...n)=>new T.Vector3(...n),at=(v,d,l)=>v.clone().addScaledVector(d,l);
+ const width=118; // two roots (xyz) and 28 rotations (xyzw)
+ window.matJolt=(f,t)=>{
+  const phase=Math.min(480,Math.max(0,t*40)),i=Math.min(479,Math.floor(phase)),alpha=phase-i;
+  let idx=i*width;
+  const next=(j=0)=>track.getInt16(2*(idx++ +j),true);
+  function vec(){return V(next(),next(),next()).multiplyScalar(.01)}
+  function quat(){return new T.Quaternion(next(),next(),next(),next()).normalize()}
+  function rot(){const q=quat();idx+=width-4;const other=quat();idx-=width;return q.slerp(other,alpha)}
+  for(const actor of [f.a,f.b]){
+   const center=vec();idx+=width-3;center.lerp(vec(),alpha);idx-=width;
+   const root=rot(),neck=rot();
+   actor.r=V(1,0,0).applyQuaternion(root);actor.front=V(0,1,0).applyQuaternion(root);actor.up=V(0,0,1).applyQuaternion(root);
+   actor.p=at(center,actor.up,-24.5);actor.s=at(center,actor.up,24.5);
+   actor.h=at(actor.s,V(0,1,0).applyQuaternion(neck),19.8);actor.h.z=Math.max(10.9,actor.h.z);
+   for(const c of ['r','l'])for(const leg of [false,true]){
+    const sign=c==='r'?1:-1;
+    const [r,j,e,tip]=Array.from(leg?'pkat':'sewf',k=>c+k);
+    actor[r]=at(actor[r[1]],actor.r,sign*(leg?10:18.5));
+    actor[j]=at(actor[r],V(0,1,0).applyQuaternion(rot()),leg?43:30);
+    actor[e]=at(actor[j],V(0,1,0).applyQuaternion(rot()),leg?41:26);
+    const orient=rot(),h=actor[c+(leg?'foot':'hand')];
+    h.dir=V(0,1,0).applyQuaternion(orient);
+    const normal=h[leg?'sole':'palm']=V(0,0,-1).applyQuaternion(orient);
+    const l=leg?[[0,1,4.1,5.4],[12.5,3.8,4.85,2.65],[17.9-h.flex,5.1-3.3*h.flex,3.7,1.3]]:[[0,0,3.45,3.38],[7,1,4,2.12],[13,1.65+2*h.curl,3.84,1.1],[17.8-5*h.curl,2+5*h.curl,2,1]];
+    const dx=h.dir.clone().cross(normal);
+    for(const [dist,d,w,rad] of l)actor[e].z=Math.max(actor[e].z,.04-h.dir.z*dist-normal.z*d+Math.hypot(w*dx.z,rad*normal.z));
+    // Seat the visible toe pads on the plane during the fixed pivot.
+    if(actor===f.a && leg && c==='r' && t>3.25 && t<7.92){
+      const w=Math.min(1,(t-3.25)/.54,(7.92-t)/.58);
+      let ground=100;
+      for(const [x,y,length,r] of [[-3.48,13.03,5.55,1.29],[-1.17,13.41,5.05,1.02],[.75,13.29,4.49,.919],[2.45,12.1,4.1,.83],[3.96,12.1,3.7,.75]]){
+        for(const u of [.24,.44,.63,.82]){
+          const d=length*Math.max(0,u-.23),theta=h.flex*1.14+.065;
+          const dz=(y+length*.23+d*Math.cos(theta))*h.dir.z+(5.2-d*Math.sin(theta))*normal.z-dx.z*x;
+          ground=Math.min(ground,dz-r*Math.hypot(dx.z,h.dir.z*Math.sin(theta)+normal.z*Math.cos(theta)));
+        }
+      }
+      actor[e].z+=Math.max(-1.9,Math.min(1.9,-ground-actor[e].z))*w*w*(3-2*w);
+    }
+    actor[j].z=Math.max(leg?6.78:4.88,actor[j].z);
+    actor[tip]=at(actor[e],h.dir,leg?16:8.8);
+   }
+  }
+  return f;
+ };
+})();
