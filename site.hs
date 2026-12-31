@@ -24,7 +24,8 @@ main = hakyll $ do
         route idRoute
         compile $ do
             posts <- recentFirst =<< loadAll "posts/*.md"
-            let context = listField "posts" postContext (return posts) <> defaultContext
+            let context = boolField "hasPosts" (const $ not $ null posts)
+                    <> listField "posts" postContext (return posts) <> defaultContext
             getResourceBody
                 >>= applyAsTemplate context
                 >>= loadAndApplyTemplate "templates/default.html" context
